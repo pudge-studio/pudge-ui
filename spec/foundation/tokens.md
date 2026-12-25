@@ -146,3 +146,20 @@ text-shadow: 0 0 14px rgba(245,166,35,0.35);
 /* Green glow (on-state) */
 box-shadow: 0 0 8px rgba(51,204,102,0.3);
 ```
+
+## Material Constants and Named Shadows
+
+Component recipes use these variables by name. They are defined here, once, so a recipe that refers to them always resolves. The values match the docs site's stylesheet (`docs/src/styles/tokens.css`), and `npm run check:spec` fails if the two drift apart.
+
+| Token | Dark Mode | Light Mode | Used for |
+|-------|-----------|------------|----------|
+| `--glossy-hi` | `rgba(255, 255, 255, 0.14)` | `rgba(255, 255, 255, 0.14)` | Top catch-light on glossy and gel surfaces |
+| `--glossy-md` | `rgba(255, 255, 255, 0.06)` | `rgba(255, 255, 255, 0.06)` | Hover wash on clear and glass surfaces |
+| `--glossy-lo` | `rgba(255, 255, 255, 0.03)` | `rgba(255, 255, 255, 0.03)` | Faintest sheen on large glossy areas |
+| `--clear-glass` | `rgba(255, 255, 255, 0.08)` | `rgba(255, 255, 255, 0.5)` | Fill of clear, translucent plastic |
+| `--rubber-bg` | `#2a2826` | `#c8c4bc` | Base colour of a rubber face |
+| `--rubber-hi` | `#3a3835` | `#d8d4cc` | Top colour of the rubber gradient |
+| `--rubber-lo` | `#1a1816` | `#b8b4ac` | Rubber edge line |
+| `--glow-color` | `rgba(255, 255, 255, 0.06)` | `rgba(0, 0, 0, 0.04)` | Hover and active row wash in lists, tables and tabs |
+| `--shadow-deep` | `0 4px 0 #0a0908, 0 8px 24px rgba(0, 0, 0, 0.5)` | `0 4px 0 #b8b4ac, 0 8px 24px rgba(0, 0, 0, 0.08)` | Bottom edge plus ambient shadow of the Large raised stack (without the top highlight) |
+| `--shadow-inset` | `inset 0 1px 4px rgba(0, 0, 0, 0.6)` | `inset 0 1px 4px rgba(0, 0, 0, 0.08)` | The recessed element shadow |

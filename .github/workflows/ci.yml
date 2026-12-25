@@ -3,6 +3,11 @@ name: CI
 on:
   pull_request:
     branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
   mcp-server:
@@ -16,6 +21,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run version:check
+      - run: npm run check:spec
+      - run: npm run test:scripts
       - run: npm run lint
       - run: cd packages/mcp-server && npm run typecheck
       - run: cd packages/mcp-server && npm run build

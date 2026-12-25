@@ -22,9 +22,11 @@
     "version:sync": "node scripts/version.mjs write",
     "version:check": "node scripts/version.mjs check",
     "lint": "eslint packages/mcp-server",
+    "check:spec": "node scripts/check-spec.mjs",
+    "test:scripts": "node --test scripts/check-spec.test.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "verify:precommit": "npm run version:check && npm run lint && npm run typecheck -w @pudge-ui/mcp-server && npm run test -w @pudge-ui/mcp-server",
+    "verify:precommit": "npm run version:check && npm run check:spec && npm run test:scripts && npm run lint && npm run typecheck -w @pudge-ui/mcp-server && npm run test -w @pudge-ui/mcp-server",
     "prepare": "git config core.hooksPath .githooks || true"
   },
   "devDependencies": {
@@ -32,6 +34,7 @@
     "eslint": "^10.6.0",
     "prettier": "^3.9.1",
     "prettier-plugin-astro": "^0.14.1",
-    "typescript-eslint": "^8.62.0"
+    "typescript-eslint": "^8.62.0",
+    "yaml": "^2.9.1"
   }
 }

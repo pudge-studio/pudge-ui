@@ -17,7 +17,7 @@ export const BANNER_VERSION = "0.2.1";
 export const changelog: ChangelogEntry[] = [
   {
     version: "0.2.1",
-    date: "2025-07",
+    date: "2026-07",
     label: "Latest",
     sections: {
       added: [
@@ -30,7 +30,7 @@ export const changelog: ChangelogEntry[] = [
   },
   {
     version: "0.2.0",
-    date: "2025-06",
+    date: "2026-06",
     sections: {
       added: [
         "Initial public release — 93 component specs across 11 categories",
