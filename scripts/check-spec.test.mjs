@@ -148,3 +148,21 @@ test("a text colour that fails 4.5:1 is caught", () => {
   );
   has(e, "below the 4.5:1 rule for text colours");
 });
+
+test("an ink colour that fails 4.5:1 is caught", () => {
+  const e = withChange((d) =>
+    edit(d, "spec/foundation/tokens.md", (t) =>
+      t.replace("`#f5a623` | `#904f00`", "`#f5a623` | `#c16a00`"),
+    ),
+  );
+  has(e, "below the 4.5:1 rule for ink colours");
+});
+
+test("a line colour that fails 3:1 is caught", () => {
+  const e = withChange((d) =>
+    edit(d, "spec/foundation/tokens.md", (t) =>
+      t.replace("`#33cc66` | `#259249`", "`#33cc66` | `#66ee88`"),
+    ),
+  );
+  has(e, "below the 3:1 rule for line colours");
+});

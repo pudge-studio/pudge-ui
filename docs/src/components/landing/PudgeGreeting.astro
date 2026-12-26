@@ -241,11 +241,14 @@
   }
 
   .pudge-greeting__body a {
-    color: var(--amber);
+    color: var(--amber-ink);
     font-weight: 600;
     text-decoration: none;
   }
 
+  :global([data-theme="light"]) .pudge-greeting__body a:hover {
+    color: var(--amber-ink);
+  }
   .pudge-greeting__body a:hover {
     color: var(--gold-warm);
     text-decoration: underline;
@@ -282,7 +285,7 @@
   }
 
   .pudge-greeting__social-link:hover {
-    color: var(--amber);
+    color: var(--amber-ink);
     background: rgba(245, 166, 35, 0.08);
   }
 

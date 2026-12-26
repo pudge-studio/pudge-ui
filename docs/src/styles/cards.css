@@ -17,7 +17,7 @@
 }
 
 .comp-card:hover {
-  border-color: var(--amber);
+  border-color: var(--amber-line);
   box-shadow:
     0 0 0 1px var(--amber-glow),
     0 4px 16px rgba(0, 0, 0, 0.3);
@@ -103,7 +103,7 @@
 
 .value-card__icon {
   font-size: 2rem;
-  color: var(--amber);
+  color: var(--amber-ink);
   margin-bottom: var(--space-md);
   line-height: 1;
 }
@@ -137,7 +137,7 @@
 }
 
 .category-card:hover {
-  border-color: var(--amber);
+  border-color: var(--amber-line);
   box-shadow: 0 0 0 1px var(--amber-glow);
 }
 
@@ -192,7 +192,7 @@
 }
 
 .filter-btn.is-active {
-  color: var(--amber);
+  color: var(--amber-ink);
   background: var(--bg-inset);
   border-color: var(--amber-dim);
   box-shadow: 0 0 0 1px var(--amber-glow);
@@ -220,7 +220,7 @@
 }
 
 .view-toggle__btn.is-active {
-  color: var(--amber);
+  color: var(--amber-ink);
   background: var(--bg-inset);
 }
 
@@ -248,7 +248,7 @@
 }
 
 .gallery-search__input:focus {
-  border-color: var(--amber);
+  border-color: var(--amber-line);
 }
 
 .gallery-search__input::placeholder {
@@ -286,7 +286,7 @@
 }
 
 .comp-list-item:hover {
-  border-color: var(--amber);
+  border-color: var(--amber-line);
 }
 
 .comp-list-item__name {
@@ -298,7 +298,7 @@
 .comp-list-item__class {
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: var(--amber);
+  color: var(--amber-ink);
   min-width: 120px;
 }
 

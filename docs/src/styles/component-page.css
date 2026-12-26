@@ -24,7 +24,7 @@
 .comp-header__class {
   font-family: var(--font-mono);
   font-size: 0.867rem;
-  color: var(--amber);
+  color: var(--amber-ink);
   background: var(--bg-inset);
   padding: 2px 8px;
   border-radius: var(--radius-sm);
@@ -120,7 +120,7 @@
 }
 
 .variant-btn.is-active {
-  color: var(--amber);
+  color: var(--amber-ink);
   background: var(--bg-inset);
   border-color: var(--border-subtle);
   box-shadow: var(--shadow-inset);
@@ -199,7 +199,7 @@
 }
 
 .playground__hint.is-live {
-  color: var(--green-on);
+  color: var(--green-ink);
 }
 
 .playground__hint-dot {
@@ -231,7 +231,7 @@
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
   letter-spacing: 1px;
-  color: var(--amber);
+  color: var(--amber-ink);
   background: color-mix(in srgb, var(--bg-inset) 80%, transparent);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
@@ -275,7 +275,7 @@
 }
 
 .playground__action-btn.is-copied {
-  color: var(--green-on);
+  color: var(--green-ink);
 }
 
 /* Code Block (tabbed) */
@@ -311,8 +311,8 @@
 }
 
 .code-block__tab.is-active {
-  color: var(--amber);
-  border-bottom-color: var(--amber);
+  color: var(--amber-ink);
+  border-bottom-color: var(--amber-line);
 }
 
 .code-block__copy {
@@ -329,7 +329,7 @@
 }
 
 .code-block__copy.is-copied {
-  color: var(--green-on);
+  color: var(--green-ink);
 }
 
 .code-block__panel {
@@ -480,7 +480,7 @@
 }
 
 .related-card:hover {
-  border-color: var(--amber);
+  border-color: var(--amber-line);
   box-shadow: 0 0 0 1px var(--amber-glow);
 }
 
@@ -539,8 +539,8 @@
 }
 
 .copy-llm__btn.is-copied {
-  color: var(--green-on);
-  border-color: var(--green-on);
+  color: var(--green-ink);
+  border-color: var(--green-line);
 }
 
 /* Hand it to your agent — the agentic playground */
@@ -600,9 +600,9 @@
 }
 
 .agent-stack.is-active {
-  color: var(--amber);
+  color: var(--amber-ink);
   background: var(--bg-inset);
-  border-color: var(--amber);
+  border-color: var(--amber-line);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--amber) 30%, transparent);
 }
 
@@ -633,7 +633,7 @@
 }
 
 .agent-tab.is-active {
-  color: var(--amber);
+  color: var(--amber-ink);
   background: var(--bg-inset);
 }
 
@@ -673,11 +673,15 @@
   letter-spacing: 0.5px;
   color: var(--bg-inset);
   background: var(--amber);
-  border: 1px solid var(--amber);
+  border: 1px solid var(--amber-line);
   border-radius: var(--radius-md);
   padding: var(--space-sm) var(--space-md);
   cursor: pointer;
   transition: all 0.15s;
+}
+
+[data-theme="light"] .agent-panel__copy:not(.is-ghost) {
+  color: var(--text-on-accent);
 }
 
 .agent-panel__copy:hover {
@@ -697,7 +701,7 @@
 }
 
 .agent-panel__copy.is-copied {
-  color: var(--green-on);
+  color: var(--green-ink);
   background: var(--bg-surface);
-  border-color: var(--green-on);
+  border-color: var(--green-line);
 }
