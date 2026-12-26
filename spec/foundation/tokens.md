@@ -35,11 +35,11 @@ All design tokens used across the pudge-ui system — colors, typography, spacin
 
 | Token | Dark Mode | Light Mode |
 |-------|-----------|------------|
-| `--text-primary` | `#d8d4cc` | `#2a2826` |
-| `--text-secondary` | `#9a9690` | `#6a6662` |
-| `--text-muted` | `#6a6662` | `#9a9690` |
+| `--text-primary` | `#e6e2da` | `#1a1816` |
+| `--text-secondary` | `#bcb8b0` | `#403d3a` |
+| `--text-muted` | `#938f8a` | `#67645f` |
 
-Note: `--text-secondary` and `--text-muted` swap values between themes.
+Each level is quieter than the one above it in both themes: primary, then secondary, then muted. Primary and secondary pass 4.5:1 on every surface; muted passes 4.5:1 on every surface too (see `accessibility.md` for the measured ratios). Only disabled text may fall below 4.5:1.
 
 ## Color Tokens — Borders
 
