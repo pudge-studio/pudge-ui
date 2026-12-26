@@ -117,7 +117,7 @@ test("a token that drifts from the docs stylesheet is caught", () => {
 
 test("a wrong contrast number is caught", () => {
   const e = withChange((d) =>
-    edit(d, "spec/foundation/accessibility.md", (t) => t.replace("12.64:1", "11.20:1")),
+    edit(d, "spec/foundation/accessibility.md", (t) => t.replace("14.47:1", "11.20:1")),
   );
   has(e, "--text-primary on --bg-base (dark)");
 });
@@ -125,7 +125,7 @@ test("a wrong contrast number is caught", () => {
 test("a false pass mark is caught", () => {
   const e = withChange((d) =>
     edit(d, "spec/foundation/accessibility.md", (t) =>
-      t.replace(/(`--text-muted` on `--bg-base` \| Dark \| 3\.28:1 \| )Fail/, "$1Pass"),
+      t.replace(/(`--red-alert` on `--bg-inset` \| Dark \| 3\.53:1 \| )Fail/, "$1Pass"),
     ),
   );
   has(e, "pass/fail marks");
@@ -138,4 +138,13 @@ test("a deleted contrast row is caught", () => {
     ),
   );
   has(e, "no row for --amber-dim on --bg-inset (dark)");
+});
+
+test("a text colour that fails 4.5:1 is caught", () => {
+  const e = withChange((d) =>
+    edit(d, "spec/foundation/tokens.md", (t) =>
+      t.replace("`#938f8a` | `#67645f`", "`#6a6662` | `#9a9690`"),
+    ),
+  );
+  has(e, "below the 4.5:1 rule for text colours");
 });

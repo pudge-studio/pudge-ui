@@ -418,6 +418,14 @@ export function checkContrast(root, md, spec) {
       errors.push(`${where}: no row for ${r.fg} on ${r.bg} (${r.theme})`);
     }
   }
+  // Rule: the three text colours must pass 4.5:1 on every surface (only disabled text may fall below).
+  for (const r of contrastRows(spec)) {
+    if (r.ratio !== null && TEXT_TOKENS.includes(r.fg) && r.ratio < AA_NORMAL) {
+      errors.push(
+        `${where}: ${r.fg} on ${r.bg} (${r.theme}) is ${r.ratio.toFixed(2)}:1, below the 4.5:1 rule for text colours`,
+      );
+    }
+  }
   if (/all text\/background combinations meet/i.test(md)) {
     errors.push(`${where}: still claims every combination meets WCAG AA`);
   }
