@@ -7,5 +7,6 @@ export default defineConfig({
   site: "https://ui.pudgestudio.com",
   integrations: [mdx(), sitemap()],
   output: "static",
+  compressHTML: true,
   vite: { plugins: [tailwindcss()] },
 });
