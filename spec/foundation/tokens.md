@@ -19,7 +19,6 @@ All design tokens used across the pudge-ui system — colors, typography, spacin
 | Token | Value | Usage |
 |-------|-------|-------|
 | `--amber` | `#f5a623` | Primary active/selection indicator. The universal "this is selected" signal. |
-| `--amber-dim` | `#a06010` | Secondary amber: colon separators, inactive amber elements |
 | `--amber-glow` | `rgba(245,166,35,0.35)` | Glow halo behind active amber elements (simulates phosphor bleed) |
 | `--green-on` | `#33cc66` | Power-on, connected, success states |
 | `--green-hi` | `#66ff66` | High-brightness green: focus lock, peak meter |
@@ -30,6 +29,20 @@ All design tokens used across the pudge-ui system — colors, typography, spacin
 | `--blue-glow` | `rgba(68,119,204,0.3)` | Blue glow halo |
 | `--pink-action` | `#ee6688` | Action buttons (Gameboy A), highlights, feminine accent |
 | `--gold-warm` | `#ddaa33` | Premium accent, warm EQ bands |
+
+## Color Tokens — Accent ink and line
+
+The bright accents `--amber` and `--green-on` are right for dots, LEDs, glows, fills and tinted badge backgrounds in both themes, and for text on the dark theme. On the light theme they are too pale to read as text or to outline an icon, so each accent has an ink shade for text and a line shade for icons and borders. The dark theme keeps the bright colours, so it does not change.
+
+| Token | Dark Mode | Light Mode | Usage |
+|-------|-----------|------------|-------|
+| `--amber-ink` | `#f5a623` | `#904f00` | Amber text and links. Passes 4.5:1 on every surface in both themes. |
+| `--amber-line` | `#f5a623` | `#c16a00` | Amber icons, borders and outlines. Passes 3:1 on every surface in both themes. |
+| `--green-ink` | `#33cc66` | `#1b6c37` | Green text and links. Passes 4.5:1 on every surface in both themes. |
+| `--green-line` | `#33cc66` | `#259249` | Green icons, borders and outlines. Passes 3:1 on every surface in both themes. |
+| `--amber-dim` | `#a06010` | `#904f00` | Secondary amber: colon separators, inactive amber elements. The light theme uses the amber ink. |
+
+Rule: amber or green that is read as text uses `--amber-ink` or `--green-ink`; amber or green that outlines something uses `--amber-line` or `--green-line`; fills, dots and LEDs keep `--amber` and `--green-on`. In the light theme, the warm gold `--gold-warm` and the bright green `--green-hi`, when used as text or a link, are replaced by the amber ink and the green ink.
 
 ## Color Tokens — Text
 

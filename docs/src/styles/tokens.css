@@ -15,6 +15,14 @@
   --pink-action: #ee6688;
   --gold-warm: #ddaa33;
 
+  /* Accent ink and line shades. Dark theme: the bright accents. Light theme
+     (overridden below): darker shades that pass 4.5:1 as text, 3:1 as icons and
+     borders. Fills, dots and LEDs keep the bright --amber / --green-on. */
+  --amber-ink: #f5a623;
+  --amber-line: #f5a623;
+  --green-ink: #33cc66;
+  --green-line: #33cc66;
+
   /* Typography */
   --font-display: "Michroma", sans-serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -108,6 +116,12 @@
   --text-primary: #1a1816;
   --text-secondary: #403d3a;
   --text-muted: #67645f;
+
+  --amber-ink: #904f00;
+  --amber-line: #c16a00;
+  --green-ink: #1b6c37;
+  --green-line: #259249;
+  --amber-dim: #904f00;
 
   --border-deep: #b8b4ac;
   --border-mid: #c8c4bc;

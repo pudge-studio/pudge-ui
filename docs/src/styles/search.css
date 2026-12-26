@@ -59,7 +59,7 @@
   font-family: var(--font-body);
   font-size: 1rem;
   color: var(--text-primary);
-  caret-color: var(--amber);
+  caret-color: var(--amber-ink);
 }
 
 .search-input::placeholder {
@@ -111,7 +111,7 @@
 .search-result.is-focused {
   background: var(--bg-surface);
   color: var(--text-primary);
-  border-left-color: var(--amber);
+  border-left-color: var(--amber-line);
 }
 
 .search-result__badge {

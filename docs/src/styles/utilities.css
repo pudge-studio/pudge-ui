@@ -15,7 +15,7 @@
 /* Focus visible */
 
 :focus-visible {
-  outline: 2px solid var(--amber);
+  outline: 2px solid var(--amber-line);
   outline-offset: 2px;
 }
 
@@ -34,10 +34,14 @@
 /* Text utilities */
 
 .text-amber {
-  color: var(--amber);
+  color: var(--amber-ink);
 }
 .text-green {
-  color: var(--green-on);
+  color: var(--green-ink);
+}
+/* Light theme: the footer star link hovers to the amber ink, not the pale gold. */
+[data-theme="light"] .footer-star:hover {
+  color: var(--amber-ink);
 }
 .text-red {
   color: var(--red-alert);

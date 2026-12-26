@@ -51,6 +51,9 @@ const ACCENT_TOKENS = [
   "--pink-action",
   "--amber-dim",
 ];
+// Accent shades for reading (ink, 4.5:1) and for icons and borders (line, 3:1).
+const INK_TOKENS = ["--amber-ink", "--green-ink"];
+const LINE_TOKENS = ["--amber-line", "--green-line"];
 const AA_NORMAL = 4.5;
 const AA_LARGE = 3;
 const RATIO_TOLERANCE = 0.05;
@@ -358,6 +361,8 @@ export function contrastRows(spec) {
   for (const theme of ["dark", "light"]) {
     for (const fg of TEXT_TOKENS) for (const bg of SURFACE_TOKENS) rows.push({ fg, bg, theme });
     for (const fg of ACCENT_TOKENS) rows.push({ fg, bg: "--bg-inset", theme });
+    for (const fg of [...INK_TOKENS, ...LINE_TOKENS])
+      for (const bg of SURFACE_TOKENS) rows.push({ fg, bg, theme });
   }
   return rows.map((r) => {
     const a = colourOf(spec, r.theme, r.fg);
@@ -423,6 +428,20 @@ export function checkContrast(root, md, spec) {
     if (r.ratio !== null && TEXT_TOKENS.includes(r.fg) && r.ratio < AA_NORMAL) {
       errors.push(
         `${where}: ${r.fg} on ${r.bg} (${r.theme}) is ${r.ratio.toFixed(2)}:1, below the 4.5:1 rule for text colours`,
+      );
+    }
+  }
+  // Rule: ink shades pass 4.5:1 and line shades pass 3:1 on every surface, in both themes.
+  for (const r of contrastRows(spec)) {
+    if (r.ratio === null) continue;
+    if (INK_TOKENS.includes(r.fg) && r.ratio < AA_NORMAL) {
+      errors.push(
+        `${where}: ${r.fg} on ${r.bg} (${r.theme}) is ${r.ratio.toFixed(2)}:1, below the 4.5:1 rule for ink colours`,
+      );
+    }
+    if (LINE_TOKENS.includes(r.fg) && r.ratio < AA_LARGE) {
+      errors.push(
+        `${where}: ${r.fg} on ${r.bg} (${r.theme}) is ${r.ratio.toFixed(2)}:1, below the 3:1 rule for line colours`,
       );
     }
   }

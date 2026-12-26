@@ -54,6 +54,6 @@
 }
 
 .btn-secondary:hover {
-  border-color: var(--amber);
-  color: var(--amber);
+  border-color: var(--amber-line);
+  color: var(--amber-ink);
 }
